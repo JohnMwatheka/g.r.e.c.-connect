@@ -13,12 +13,12 @@ import { GallerySection } from "@/components/home/GallerySection";
 import { ContactSection } from "@/components/home/ContactSection";
 
 const title =
-  "G.R.E.C. | Gospel Revival Evangelistic Church – The Lord's Fellowship Centre, Mlolongo Nairobi";
+  "G.R.E.C. | Gospel Revival Church in Mlolongo, Nairobi";
 const description =
-  "Welcome to Gospel Revival Evangelistic Church (G.R.E.C.), The Lord's Fellowship Centre in Mlolongo, Nairobi. Join our Sunday services at 7:30 AM & 10:30 AM, Youth Service at 12:30 PM. Led by Bishop Regina K. Mohammed. Experience revival, worship, and community.";
+  "Gospel Revival Evangelistic Church welcomes you to The Lord's Fellowship Centre in Mlolongo, Nairobi. Join Sunday worship, youth services, prayer and community.";
 
 const keywords =
-  "Gospel Revival Evangelistic Church, GREC, G.R.E.C., The Lord's Fellowship Centre, Mlolongo church, Nairobi church, Sunday service Nairobi, Bishop Regina K. Mohammed, church in Mlolongo, revival church Kenya, Pentecostal church Nairobi, Christian church Mlolongo";
+  "Gospel Revival Evangelistic Church, G.R.E.C., GREC, The Lord's Fellowship Centre, church in Mlolongo, Nairobi church, Sunday service Nairobi, youth ministry, Christian church Kenya, Bishop Regina K. Mohammed";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -35,9 +35,9 @@ export const Route = createFileRoute("/")({
       { property: "og:site_name", content: "Gospel Revival Evangelistic Church" },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
-      { property: "og:url", content: "https://grecchurch.org/" },
+      { property: "og:url", content: "https://www.grechq.com/" },
       // Add your real og:image when ready
-      // { property: "og:image", content: "https://grecchurch.org/og-image.jpg" },
+      // { property: "og:image", content: "https://www.grechq.com/og-image.jpg" },
       // { property: "og:image:width", content: "1200" },
       // { property: "og:image:height", content: "630" },
 
@@ -45,10 +45,10 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
-      // { name: "twitter:image", content: "https://grecchurch.org/og-image.jpg" },
+      // { name: "twitter:image", content: "https://www.grechq.com/og-image.jpg" },
     ],
     links: [
-      { rel: "canonical", href: "https://grecchurch.org/" },
+      { rel: "canonical", href: "https://www.grechq.com/" },
     ],
     scripts: [
       {
@@ -58,11 +58,11 @@ export const Route = createFileRoute("/")({
           "@type": ["Church", "LocalBusiness", "Organization"],
           name: "Gospel Revival Evangelistic Church",
           alternateName: ["G.R.E.C.", "GREC", "The Lord's Fellowship Centre"],
-          description:
-            "Gospel Revival Evangelistic Church (G.R.E.C.), also known as The Lord's Fellowship Centre, is a vibrant Christian church in Mlolongo, Nairobi, Kenya, led by Bishop Regina K. Mohammed.",
-          url: "https://grecchurch.org/",
+          description,
+          url: "https://www.grechq.com/",
           telephone: ["+254722593817", "+254726521019"],
           email: "hello@grecchurch.org",
+          logo: "https://www.grechq.com/grec-logo.png",
           address: {
             "@type": "PostalAddress",
             streetAddress: "The Lord's Fellowship Centre, Mlolongo",
@@ -75,8 +75,6 @@ export const Route = createFileRoute("/")({
             latitude: -1.3961477984087725,
             longitude: 36.94322469808482,
           },
-          image: "https://grecchurch.org/og-image.jpg",
-          logo: "https://grecchurch.org/logo.png",
           foundingDate: "2000",
           founder: {
             "@type": "Person",
