@@ -10,3 +10,7 @@
 > the editor, so keep the branch in a working state.
 
 <!-- LOVABLE:END -->
+
+## Contact submissions
+
+- Public contact forms validate in a TanStack server function, insert through an anonymous insert-only policy, and notify the configured owner from server-only email credentials so visitors cannot read submissions.

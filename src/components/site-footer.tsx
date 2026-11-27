@@ -1,4 +1,5 @@
 import { Facebook, Instagram, Youtube, Mail } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 
 const quickLinks = ["About", "Sermons", "Events", "Gallery", "Give", "Contact"];
 const ministries = [
@@ -55,9 +56,15 @@ export function SiteFooter() {
           <ul className="mt-5 space-y-3 text-sm text-primary-foreground/80">
             {quickLinks.map((l) => (
               <li key={l}>
-                <a href={`#${l.toLowerCase()}`} className="transition-colors hover:text-background">
-                  {l}
-                </a>
+                {l === "Contact" ? (
+                  <Link to="/contact" className="transition-colors hover:text-background">
+                    {l}
+                  </Link>
+                ) : (
+                  <a href={`#${l.toLowerCase()}`} className="transition-colors hover:text-background">
+                    {l}
+                  </a>
+                )}
               </li>
             ))}
           </ul>

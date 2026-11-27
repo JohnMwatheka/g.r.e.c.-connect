@@ -61,7 +61,7 @@ export const Route = createFileRoute("/")({
           description,
           url: "https://www.grechq.com/",
           telephone: ["+254722593817", "+254726521019"],
-          email: "hello@grecchurch.org",
+          email: "hello@grechq.com",
           logo: "https://www.grechq.com/grec-logo.png",
           address: {
             "@type": "PostalAddress",

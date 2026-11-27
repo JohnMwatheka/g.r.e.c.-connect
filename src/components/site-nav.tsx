@@ -1,29 +1,55 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
 
 const links = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
+  { label: "Home" },
+  { label: "About" },
   // { label: "Ministries", href: "#ministries" },
   // { label: "Sermons", href: "#sermons" },
   // { label: "Events", href: "#events" },
   // { label: "Youth", href: "#ministries" },
   // { label: "Gallery", href: "#gallery" },
   // { label: "Give", href: "#give" },
-  { label: "Contact", href: "#contact" },
-];
+  { label: "Contact" },
+] as const;
+
+function SiteNavLink({
+  label,
+  className,
+  onClick,
+}: {
+  label: (typeof links)[number]["label"];
+  className: string;
+  onClick?: () => void;
+}) {
+  if (label === "Contact") {
+    return (
+      <Link to="/contact" className={className} onClick={onClick}>
+        {label}
+      </Link>
+    );
+  }
+
+  return (
+    <Link to="/" hash={label === "Home" ? "#home" : "#about"} className={className} onClick={onClick}>
+      {label}
+    </Link>
+  );
+}
 
 export function SiteNav() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(pathname !== "/" || window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -42,7 +68,7 @@ export function SiteNav() {
       )}
     >
       <div className="shell grid h-20 grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
-        <a href="#home" className="flex min-w-0 items-center gap-3">
+        <Link to="/" hash="#home" className="flex min-w-0 items-center gap-3">
           <span
             className={cn(
               "grid size-12 shrink-0 place-items-center overflow-hidden rounded-full transition-colors",
@@ -73,29 +99,27 @@ export function SiteNav() {
               The Lord's Fellowship Centre
             </span>
           </span>
-        </a>
+        </Link>
 
         <nav className="hidden items-center gap-6 xl:flex">
           {links.map((l) => (
-            <a
+            <SiteNavLink
               key={l.label}
-              href={l.href}
+              label={l.label}
               className={cn(
                 "text-sm font-medium transition-colors",
                 scrolled
                   ? "text-foreground hover:text-primary"
                   : "text-primary-foreground/90 hover:text-primary-foreground",
               )}
-            >
-              {l.label}
-            </a>
+            />
           ))}
-          <a
-            href="#visit"
+          <Link
+            to="/contact"
             className="inline-flex h-12 items-center justify-center rounded-full bg-destructive px-6 text-sm font-semibold text-destructive-foreground transition-transform duration-200 hover:scale-105"
           >
             Plan Your Visit
-          </a>
+          </Link>
         </nav>
 
         <button
@@ -117,14 +141,12 @@ export function SiteNav() {
         <div className="animate-fade-in border-t border-border bg-background xl:hidden">
           <nav className="shell flex flex-col py-4">
             {links.map((l) => (
-              <a
+              <SiteNavLink
                 key={l.label}
-                href={l.href}
+                label={l.label}
                 onClick={() => setOpen(false)}
                 className="border-b border-border/60 py-4 text-base font-medium text-foreground last:border-0"
-              >
-                {l.label}
-              </a>
+              />
             ))}
             {/* <a
               href="#visit"

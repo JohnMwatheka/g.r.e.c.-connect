@@ -46,7 +46,7 @@ export function ContactSection() {
               <div>
                 <p className="font-display font-semibold">Email</p>
                 <p className="text-sm text-muted-foreground">
-                  hello@grecchurch.org
+                  hello@grechq.com
                 </p>
               </div>
             </li>

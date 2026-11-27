@@ -7,6 +7,7 @@
 
 # Contact page
 
-- [ ] Add a dedicated Contact page and link it from the site navigation.
-- [ ] Validate and store submissions, then notify hello@grechq.com through Mailtrap.
-- [ ] Verify the form flow and delivery once Mailtrap credentials are available.
+- [ ] Add a dedicated Contact page and link it from the site navigation and footer.
+- [ ] Validate contact submissions and store them in a private, insert-only table.
+- [ ] Send owner notifications to hello@grechq.com through Mailtrap.
+- [ ] Verify form storage and Mailtrap delivery; remove only the test submission.
