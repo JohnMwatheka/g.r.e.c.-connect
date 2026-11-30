@@ -53,16 +53,16 @@ export const submitContactMessage = createServerFn({ method: "POST" })
         body: JSON.stringify({
           from: { email: OWNER_EMAIL, name: "G.R.E.C. Website" },
           to: [{ email: OWNER_EMAIL }],
+          reply_to: { email: data.email, name: data.name },
           subject: `Website contact: ${data.subject}`,
           text: `Name: ${data.name}\nEmail: ${data.email}\n\n${data.message}`,
         }),
       });
 
-      if (emailResponse.ok) {
-        const result = (await emailResponse.json()) as { success?: unknown };
-        emailSent = result.success === true;
-      } else {
+      if (!emailResponse.ok) {
         console.error(`Mailtrap notification failed [${emailResponse.status}]`);
+      } else {
+        emailSent = true;
       }
     } catch {
       console.error("Mailtrap notification could not be reached.");

@@ -14,13 +14,19 @@ import { submitContactMessage } from "@/lib/contact.functions";
 
 const title = "Contact G.R.E.C. | Gospel Revival Evangelistic Church";
 const description =
-  "Get in touch with Gospel Revival Evangelistic Church in Mlolongo, Nairobi, or send a message to the G.R.E.C. team.";
+  "Contact Gospel Revival Evangelistic Church in Mlolongo, Nairobi to plan a visit, ask a question, or request prayer. Call, email, or send the church team a message.";
+const keywords =
+  "contact Gospel Revival Evangelistic Church, G.R.E.C. contact, church in Mlolongo, Nairobi church, church visit Nairobi, prayer request Kenya";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
       { title },
       { name: "description", content: description },
+      { name: "keywords", content: keywords },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
+      { property: "og:site_name", content: "Gospel Revival Evangelistic Church" },
+      { property: "og:locale", content: "en_KE" },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
@@ -30,6 +36,32 @@ export const Route = createFileRoute("/contact")({
       { name: "twitter:description", content: description },
     ],
     links: [{ rel: "canonical", href: "https://www.grechq.com/contact" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ContactPage",
+          name: title,
+          description,
+          url: "https://www.grechq.com/contact",
+          mainEntity: {
+            "@type": "Church",
+            name: "Gospel Revival Evangelistic Church",
+            url: "https://www.grechq.com/",
+            telephone: ["+254722593817", "+254726521019"],
+            email: "hello@grechq.com",
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: "The Lord's Fellowship Centre, Mlolongo",
+              addressLocality: "Nairobi",
+              postalCode: "00507",
+              addressCountry: "KE",
+            },
+          },
+        }),
+      },
+    ],
   }),
   component: ContactPage,
 });
